@@ -66,15 +66,15 @@ image.addEventListener('change',(e)=>{
         canvas.height / img.naturalHeight
     );
 
-  const drawWidth = img.naturalWidth * scale;
-  const drawHeight = img.naturalHeight * scale;
+   canvas.width = img.naturalWidth;
+   canvas.height = img.naturalHeight; 
 
   // Center the image on the canvas
-  const offsetX = (canvas.width - drawWidth) / 2;
-  const offsetY = (canvas.height - drawHeight) / 2;
+//   const offsetX = (canvas.width - drawWidth) / 2;
+//   const offsetY = (canvas.height - drawHeight) / 2;
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+  ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight);
    };
 })
  
