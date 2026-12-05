@@ -6,8 +6,17 @@ let clear=document.querySelector('.clear');
 let mousecoordinate=document.createElement('div');
 let ctx=canvas.getContext('2d');
 let canvaspoints=canvas.getBoundingClientRect();
+let removebg=document.querySelector('.removebg');
 
 document.querySelector('body').appendChild(mousecoordinate);
+
+// document.querySelector('body').onload=(e)=>{
+//     e.preventDefault();
+//     const imgsrc=localStorage.getItem('canvasImg');
+//     canvas.innerHTML=`<img src=${imgsrc}/>`;
+//     console.log(canvas);
+// }
+
 
 canvas.addEventListener('mousedown',(e)=>{
     firstmousecoordinate=(e.clientX - canvaspoints.x) * (canvas.width / canvaspoints.width);
@@ -58,23 +67,54 @@ image.addEventListener('change',(e)=>{
     
     
     img.src = url; // Replace with your image path or URL
+    img.style.objectFit='contain';
     // Draw the image only after it finishes loading
-    
+    localStorage.setItem('canvasImg',url);
    img.onload = () => {
        const scale = Math.min(
         canvas.width / img.naturalWidth,
         canvas.height / img.naturalHeight
     );
 
-   canvas.width = img.naturalWidth;
-   canvas.height = img.naturalHeight; 
+  const drawWidth = img.naturalWidth * scale;
+  const drawHeight = img.naturalHeight * scale;
+
 
   // Center the image on the canvas
-//   const offsetX = (canvas.width - drawWidth) / 2;
-//   const offsetY = (canvas.height - drawHeight) / 2;
+  const offsetX = (canvas.width - drawWidth) / 2;
+  const offsetY = (canvas.height - drawHeight) / 2;
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(img, 0, 0, img.naturalWidth, img.naturalHeight);
-   };
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+};
+
+
 })
- 
+removebg.addEventListener('click',(e)=>{
+    console.log(e);
+})
+document.addEventListener('DOMContentLoaded',()=>{
+//  e.preventDefault();
+  const imgsrc=localStorage.getItem('canvasImg');
+ if (imgsrc) {
+ const img = new Image();
+ img.onload = function () {
+   const scale = Math.min(
+        canvas.width / img.naturalWidth,
+        canvas.height / img.naturalHeight
+    );
+
+  const drawWidth = img.naturalWidth * scale;
+  const drawHeight = img.naturalHeight * scale;
+
+
+  // Center the image on the canvas
+  const offsetX = (canvas.width - drawWidth) / 2;
+  const offsetY = (canvas.height - drawHeight) / 2;
+
+//   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+ };
+ img.src = imgsrc;
+}
+})  

@@ -11,14 +11,17 @@
             <label for="img">Upload your Photo(png,jpeg,jpg)</label>
             <input id="img" type="file" accept=".png,.jpeg,.jpg" style="margin-bottom: 8px;"/>
             <div>
-                <canvas class="canvas" style="border:2px solid black;background-color: rgb(255, 255, 255);">
+                <canvas class="canvas" style="border:2px solid black;background-color: rgb(255, 255, 255);width:800px;height:500px">
                     
                 </canvas>
                 
             </div>
         </div>
-        
-        <button class="clear" style="background-color: red; color: white;padding:0px 24px;cursor: pointer;height:50px;font-size: large;">Clear Canvas</button>
+        <div>
+            <button class="clear" style="background-color: red; color: white;padding:0px 24px;cursor: pointer;height:50px;font-size: large;">Clear Canvas</button>
+            <button class="removebg" style="background-color: red; color: white;padding:0px 24px;cursor: pointer;height:50px;font-size: large;"> Remove Background</button>
+            
+        </div>
         
     </div>
     <script src="draw.js" type="module"></script>
