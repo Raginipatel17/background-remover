@@ -70,17 +70,27 @@ image.addEventListener('change',(e)=>{
     img.style.objectFit='contain';
     // Draw the image only after it finishes loading
     localStorage.setItem('canvasImg',url);
-  img.onload = () => {
+   img.onload = () => {
+       const scale = Math.min(
+        canvas.width / img.naturalWidth,
+        canvas.height / img.naturalHeight
+    );
 
-    // Set canvas dimensions to original image dimensions
-    canvas.width = img.naturalWidth;
-    canvas.height = img.naturalHeight;
+  const drawWidth = img.naturalWidth * scale;
+  const drawHeight = img.naturalHeight * scale;
 
-    // Draw without resizing
-    ctx.drawImage(img, 0, 0);
 
-    // Apply sharpening
-    sharpen(ctx, canvas.width, canvas.height, 0.3);
+  // Center the image on the canvas
+  const offsetX = (canvas.width - drawWidth) / 2;
+  const offsetY = (canvas.height - drawHeight) / 2;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+ctx.drawImage(
+    img,
+    offsetX,
+    offsetY,
+    drawWidth,
+    drawHeight
+);//   sharpen(ctx,canvas.width,canvas.height,0.5);
 };
 
 
@@ -142,28 +152,27 @@ function sharpen(ctx, w, h, mix) {
     ctx.putImageData(dstData, 0, 0);
 }
 
-// document.addEventListener('DOMContentLoaded',()=>{
-// //  e.preventDefault();
-//   const imgsrc=localStorage.getItem('canvasImg');
-//  if (imgsrc) {
-//  const img = new Image();
-//  img.onload = function () {
-//    const scale = Math.min(
-//         canvas.width / img.naturalWidth,
-//         canvas.height / img.naturalHeight
-//     );
+document.addEventListener('DOMContentLoaded',()=>{
+  const imgsrc=localStorage.getItem('canvasImg');
+ if (imgsrc) {
+ const img = new Image();
+ img.onload = function () {
+   const scale = Math.min(
+        canvas.width / img.naturalWidth,
+        canvas.height / img.naturalHeight
+    );
 
-//   const drawWidth = img.naturalWidth * scale;
-//   const drawHeight = img.naturalHeight * scale;
+  const drawWidth = img.naturalWidth * scale;
+  const drawHeight = img.naturalHeight * scale;
 
 
-//   // Center the image on the canvas
-//   const offsetX = (canvas.width - drawWidth) / 2;
-//   const offsetY = (canvas.height - drawHeight) / 2;
+  // Center the image on the canvas
+  const offsetX = (canvas.width - drawWidth) / 2;
+  const offsetY = (canvas.height - drawHeight) / 2;
 
-// //   ctx.clearRect(0, 0, canvas.width, canvas.height);
-//   ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
-//  };
-//  img.src = imgsrc;
-// }
-// })  
+//   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+ };
+ img.src = imgsrc;
+}
+})  
